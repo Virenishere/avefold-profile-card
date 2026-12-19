@@ -10,4 +10,3 @@ A standalone profile card webpage built with vanilla HTML, CSS, and JavaScript. 
 You can also open the page from your browser using **Ctrl+O** and selecting `index.html`.
 
 The page needs no installation or build step. Geist and the avatar are loaded from their provided URLs, so an internet connection is needed for those assets.
-# avefold-profile-card

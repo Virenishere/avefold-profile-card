@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- ============================= -->
+  <!-- HTML DOCUMENT STRUCTURE — BEGIN -->
+  <!-- ============================= -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FCFCFC">
+  <title>Virender Prasad — Profile</title>
+
+  <style>
+    /* ============================= */
+    /* CSS — BEGIN */
+    /* ============================= */
+    @import url('https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
+
+    /* Theme tokens */
+    :root {
+      color-scheme: light;
+      --page: #FCFCFC;
+      --ink: #0a0a0a;
+      --muted: #71717a;
+      --button: #FCFCFC;
+      --ring: rgba(10, 10, 10, 0.1);
+      --card: #FCFCFC;
+      --card-border: rgba(25, 32, 43, 0.10);
+      --card-shadow: 0 14px 40px rgba(25, 32, 43, 0.08), 0 2px 8px rgba(25, 32, 43, 0.04);
+      --card-inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(25, 32, 43, 0.035);
+      --pill-bg: #f4f4f5;
+      --pill-border: rgba(10, 10, 10, 0.09);
+      --toggle-x: 50vw;
+      --toggle-y: 50vh;
+      font-family: "Geist", sans-serif;
+      font-optical-sizing: auto;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0a0a0a;
+      --ink: #FCFCFC;
+      --muted: #a1a1aa;
+      --button: #151515;
+      --ring: rgba(255, 255, 255, 0.15);
+      --card: #141414;
+      --card-border: rgba(255, 255, 255, 0.10);
+      --card-shadow: 0 16px 44px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.16);
+      --card-inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+      --pill-bg: #1b1b1b;
+      --pill-border: rgba(255, 255, 255, 0.10);
+    }
+
+    /* Base layout */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { min-width: 0; min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      justify-content: safe center;
+      padding: 132px 0 32px;
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Geist", sans-serif;
+      font-optical-sizing: auto;
+      transition: color 460ms ease, background-color 460ms ease;
+    }
+
+    .profile-stage {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Profile card */
+    .profile-card {
+      width: min(440px, calc(100% - 32px));
+      padding: 32px;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      color: var(--ink);
+      background: var(--card);
+      box-shadow: var(--card-shadow), var(--card-inset-shadow);
+      text-align: center;
+      transition: color 460ms ease, background-color 460ms ease, border-color 460ms ease, box-shadow 460ms ease;
+    }
+
+    /* Avatar */
+    .avatar-frame {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--pill-bg);
+    }
+
+    .avatar-image {
+      display: block;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .avatar-fallback {
+      width: 80px;
+      height: 80px;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .avatar-fallback[hidden] { display: none; }
+    .avatar-fallback:not([hidden]) { display: flex; }
+
+    /* Profile information */
+    .profile-name {
+      margin: 0;
+      color: var(--ink);
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+      transition: color 460ms ease;
+    }
+
+    .profile-role {
+      margin: 6px 0 0;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      transition: color 460ms ease;
+    }
+
+    .profile-about {
+      max-width: 360px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.6;
+      transition: color 460ms ease;
+    }
+
+    /* Skills are labels, not controls */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--pill-bg);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: normal;
+      transition: color 460ms ease, background-color 460ms ease, border-color 460ms ease;
+    }
+
+    /* Existing theme toggle */
+    .theme-controls {
+      position: fixed;
+      z-index: 2;
+      top: 24px;
+      right: 24px;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 0;
+      text-align: center;
+    }
+
+    .theme-toggle {
+      position: relative;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--button);
+      box-shadow: 0 7px 24px var(--ring);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--muted);
+      background-color: var(--card);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active { transform: translateY(0) scale(0.97); }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .theme-icon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+    .icon-sun { opacity: 0; transform: rotate(-35deg) scale(0.8); }
+    .theme-toggle[aria-pressed="true"] .icon-moon { opacity: 0; transform: rotate(35deg) scale(0.8); }
+    .theme-toggle[aria-pressed="true"] .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+
+    .theme-status {
+      min-height: 1.4em;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      transition: color 460ms ease;
+    }
+
+    /* Circular reveal retained from the existing toggle */
+    @supports (view-transition-name: root) {
+      ::view-transition-group(root) { animation-duration: 520ms; }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        height: 100%;
+        mix-blend-mode: normal;
+        animation: none;
+      }
+      ::view-transition-new(root) {
+        animation: circle-reveal 520ms cubic-bezier(.2,.72,.22,1) both;
+      }
+
+      @keyframes circle-reveal {
+        from { clip-path: circle(0 at var(--toggle-x) var(--toggle-y)); }
+        to { clip-path: circle(150vmax at var(--toggle-x) var(--toggle-y)); }
+      }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 479px) {
+      body { padding-top: 124px; padding-bottom: 24px; }
+      .profile-card { padding: 24px; }
+      .profile-name { font-size: 24px; }
+      .theme-controls { top: 16px; right: 16px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .theme-toggle:hover,
+      .theme-toggle:active { transform: none; }
+    }
+    /* ============================= */
+    /* CSS — END */
+    /* ============================= */
+  </style>
+  <!-- HTML DOCUMENT STRUCTURE — END -->
+</head>
+<body>
+  <!-- HTML CONTENT — BEGIN -->
+  <main class="profile-stage">
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="avatar-frame">
+        <img
+          class="avatar-image"
+          id="profile-avatar"
+          src="./pfp.png"
+          alt="Virender Prasad"
+          width="80"
+          height="80"
+        >
+        <span class="avatar-fallback" id="avatar-fallback" aria-hidden="true" hidden>AM</span>
+      </div>
+
+      <section class="profile-information" aria-label="Profile information">
+        <h1 class="profile-name" id="profile-name">Virender Prasad</h1>
+        <p class="profile-role">AI & Full-Stack Engineer</p>
+        <p class="profile-about">Building intelligent applications, crafting seamless digital experiences, and bringing innovative ideas to life with AI and full-stack development.</p>
+      </section>
+
+      <ul class="skill-list" aria-label="Technical skills">
+        <li class="skill-label">Python</li>
+        <li class="skill-label">Node.js</li>
+        <li class="skill-label">Next.js</li>
+      </ul>
+    </article>
+  </main>
+
+  <!-- Theme toggle: moon in light mode; sun in dark mode. -->
+  <aside class="theme-controls" aria-label="Theme controls">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"></path>
+      </svg>
+      <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+      </svg>
+    </button>
+    <p class="theme-status" id="theme-status" aria-live="polite">Light theme</p>
+  </aside>
+  <!-- HTML CONTENT — END -->
+
+  <script>
+    /* ============================= */
+    /* JAVASCRIPT — BEGIN */
+    /* ============================= */
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector("#theme-toggle");
+      const status = document.querySelector("#theme-status");
+      const storageKey = "animated-theme-toggle";
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeTransition = null;
+
+      function readTheme() {
+        try {
+          return localStorage.getItem(storageKey) === "dark" ? "dark" : "light";
+        } catch {
+          return "light";
+        }
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        root.dataset.theme = theme;
+        button.setAttribute("aria-pressed", String(isDark));
+        button.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        status.textContent = `${isDark ? "Dark" : "Light"} theme`;
+        document.querySelector('meta[name="theme-color"]').content = isDark ? "#0a0a0a" : "#FCFCFC";
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch {
+          // The toggle still works when storage is unavailable (for example, file URLs).
+        }
+      }
+
+      let desiredTheme = readTheme();
+      applyTheme(desiredTheme);
+
+      button.addEventListener("click", () => {
+        desiredTheme = desiredTheme === "dark" ? "light" : "dark";
+
+        if (reducedMotion.matches || typeof document.startViewTransition !== "function") {
+          if (activeTransition) activeTransition.skipTransition();
+          activeTransition = null;
+          applyTheme(desiredTheme);
+          return;
+        }
+
+        if (activeTransition) activeTransition.skipTransition();
+
+        const bounds = button.getBoundingClientRect();
+        root.style.setProperty("--toggle-x", `${bounds.left + bounds.width / 2}px`);
+        root.style.setProperty("--toggle-y", `${bounds.top + bounds.height / 2}px`);
+
+        const transition = document.startViewTransition(() => applyTheme(desiredTheme));
+        activeTransition = transition;
+        transition.ready.catch(() => {});
+        transition.finished.then(
+          () => { if (activeTransition === transition) activeTransition = null; },
+          () => { if (activeTransition === transition) activeTransition = null; }
+        );
+      });
+    })();
+
+    (() => {
+      const avatar = document.querySelector("#profile-avatar");
+      const fallback = document.querySelector("#avatar-fallback");
+
+      avatar.addEventListener("error", () => {
+        avatar.hidden = true;
+        fallback.hidden = false;
+      }, { once: true });
+    })();
+    /* ============================= */
+    /* JAVASCRIPT — END */
+    /* ============================= */
+  </script>
+</body>
+</html>
